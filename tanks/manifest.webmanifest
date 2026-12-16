@@ -1,0 +1,9 @@
+{
+  "name": "Iron Bastion · 钢铁堡垒",
+  "short_name": "Iron Bastion",
+  "start_url": "./",
+  "display": "fullscreen",
+  "background_color": "#1a1c13",
+  "theme_color": "#1a1c13",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}
