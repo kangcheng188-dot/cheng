@@ -1,0 +1,14 @@
+{
+  "name": "singapore-in-a-box",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Voxel diorama of Singapore, built into one offline HTML file",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}
