@@ -7,7 +7,7 @@
     VIEW_W: 1280, VIEW_H: 720,
     COLS: 9, ROWS: 5,
     CELL_W: 112, CELL_H: 112,
-    FIELD_X: 200, FIELD_Y: 136,
+    FIELD_X: 200, FIELD_Y: 72,
     BELT_MAX: 10, VIP_MAX: 100, STAR_MAX: 3,
   });
   NK.FIELD_R = NK.FIELD_X + NK.COLS * NK.CELL_W;
@@ -83,10 +83,10 @@
   };
 
   NK.DIFF = {
-    hard:   { name: '困难', waves: 24, flags: [8, 16, 24], firstWave: 20, waveGap: 15, beltEvery: 3.7,
-      hp: 1.15, speed: 1.05, dmg: 1.1, budget: 0.78, flagBonus: 8, trap: 0.09, bossHp: 1.25 },
+    hard:   { name: '困难', waves: 24, flags: [8, 16, 24], firstWave: 20, waveGap: 15, beltEvery: 4.9,
+      hp: 1.25, speed: 1.05, dmg: 1.1, budget: 1.3, flagBonus: 12, trap: 0.09, bossHp: 1.25, ramp: 2.4, vipGain: 1.3 },
     normal: { name: '普通', waves: 18, flags: [6, 12, 18], firstWave: 24, waveGap: 17, beltEvery: 3.5,
-      hp: 0.9, speed: 0.93, dmg: 0.9, budget: 0.6, flagBonus: 5, trap: 0.03, bossHp: 0.8 },
+      hp: 0.9, speed: 0.93, dmg: 0.9, budget: 0.6, flagBonus: 5, trap: 0.03, bossHp: 0.8, ramp: 0.5, vipGain: 2.1 },
   };
 
   NK.SKILLS = {

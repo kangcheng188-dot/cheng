@@ -200,7 +200,7 @@
 
   function spawn(G, type, row, x) {
     const D = DIFF[G.difficulty], def = ENEMIES[type];
-    const late = 1 + 0.3 * Math.max(0, G.wave / D.waves - 0.4);
+    const late = 1 + D.ramp * Math.pow(G.wave / D.waves, 2);
     const hp = Math.round(def.hp * D.hp * (def.boss ? D.bossHp : late));
     const e = {
       id: G.nextId++, type, row, x, hp, maxHp: hp, anim: rand(G) * 9, flash: 0, slow: 0, burn: 0, stun: 0,
@@ -269,10 +269,11 @@
 
   function killEnemy(G, e) {
     if (e.dead) return;
+    const D = DIFF[G.difficulty];
     e.dead = true;
     G.kills++;
     const def = ENEMIES[e.type];
-    G.vip = Math.min(NK.VIP_MAX, G.vip + (def.cost || 10) * 2.1);
+    G.vip = Math.min(NK.VIP_MAX, G.vip + (def.cost || 10) * D.vipGain);
     emit(G, 'die', { x: e.x, y: rowY(e.row), foe: e.type });
   }
 
