@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>窑变守夜人</title>
+<meta name="claude:search" content="《窑变守夜人》是一款原创的中文塔防游戏：瓷器精怪守住窑火，抵挡从画卷里爬出来的水墨怪物。玩家把缸、炉、壶、瓶、铃、雷六种坯两两、三三烧在一起，得到 83 种杂交器物；碎掉的可以用金缮补好。主打“万缸试炼·困难”模式，另有入门关和无尽长卷。画面是朱漆桌面上的宣纸手卷与彩釉瓷器。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#8c2317">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="窑变守夜人">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap">
+<style>
+:root{--lac:#96261a;--lac2:#741a10;--lac3:#4e0f08;--paper:#f7f4ea;--ink:#1b171a;--gold:#f0bd48;--cel:#54806c;--mute:#6a5a52;--f:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--b:"Ma Shan Zheng","STXingkai","Kaiti SC",KaiTi,"Noto Serif SC",serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{color-scheme:light;background:var(--lac);color:var(--paper);font:16px/1.5 var(--f);overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 38%,#b23322 0,var(--lac) 45%,var(--lac2) 100%);z-index:-1}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.btn{min-height:44px;padding:0 20px;border-radius:6px;background:var(--gold);color:var(--lac3);font-weight:700;box-shadow:0 3px 0 #a87514}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #a87514}
+.btn.alt{background:#fff0;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+
+/* 标题页 */
+#menu{position:fixed;inset:0;display:grid;grid-template-columns:minmax(300px,5fr) 7fr;overflow:auto}
+#menu .art{position:relative;background:var(--paper);margin:0;box-shadow:-10px 0 0 var(--cel),-14px 0 34px rgba(40,5,2,.6);overflow:hidden;min-height:280px}
+#hero{position:absolute;inset:0;width:100%;height:100%}
+#menu .side{padding:clamp(18px,4vh,48px) clamp(18px,3.4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.4vh,22px)}
+#menu h1{font:400 clamp(44px,6.6vw,96px)/1 var(--b);white-space:nowrap}
+#menu .lead{max-width:26em;color:#ffe6d2}
+.modes{display:grid;gap:10px}
+.mode{display:grid;grid-template-columns:auto 1fr auto;gap:2px 14px;align-items:center;text-align:left;padding:12px 16px;min-height:64px;border-radius:6px;background:var(--lac3);transition:transform .15s}
+.mode:hover{transform:translateX(5px)}
+.mode b{font:400 26px/1.1 var(--b)}
+.mode small{grid-column:1/3;font-size:14px;color:#f3cdb9}
+.mode i{justify-self:start;font-style:normal;font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--cel)}
+.mode em{grid-row:1/3;grid-column:3;font-style:normal;font-size:13px;text-align:right;color:#f3cdb9}
+.mode.main{background:var(--paper);color:var(--ink);padding:16px 18px;box-shadow:0 5px 0 var(--lac3)}
+.mode.main b{font-size:36px}.mode.main small,.mode.main em{color:var(--mute)}.mode.main i{background:#c22f1c;color:#fff}
+.mode.go{background:var(--gold);color:var(--lac3)}.mode.go small,.mode.go em{color:#5f3a07}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+
+/* 对局 */
+#game{position:fixed;inset:0;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+#hud{display:flex;align-items:center;gap:8px 14px;padding:6px 12px;background:var(--lac3)}
+#ember{display:flex;align-items:center;gap:6px;font-size:24px;font-weight:800;color:#ffd277;min-width:92px}
+#ember svg{width:22px;height:26px;flex:none}
+#ember.no{animation:no .3s}
+@keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#wave{flex:1;display:grid;gap:3px}
+#wave div{display:flex;align-items:baseline;gap:10px;white-space:nowrap;overflow:hidden}
+#wave b{font:400 22px/1.1 var(--b)}#wave span{font-size:14px;color:#f3cdb9}
+#prog{height:6px;border-radius:3px;background:#2b0703;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:var(--gold)}
+#prog.boss i{background:#1b171a;box-shadow:inset 0 0 0 1px #f7f4ea}
+#prog.boss{background:#c22f1c;height:10px}
+#lives{display:flex;gap:2px}#lives svg{width:18px;height:22px}#lives .out{opacity:.25;filter:grayscale(1)}
+.ic{width:44px;height:44px;border-radius:6px;display:grid;place-items:center;font-weight:800;background:rgba(255,235,215,.1)}
+.ic svg{width:20px;height:20px;fill:currentColor}
+#stage{position:relative;overflow:hidden;touch-action:none}
+#board{display:block;position:absolute;inset:0;touch-action:none}
+#tray{display:flex;justify-content:center;gap:8px;padding:8px 10px;background:var(--lac3)}
+#cards{display:grid;grid-template-columns:repeat(6,minmax(0,88px));gap:7px;flex:1;max-width:570px}
+.card{position:relative;border-radius:6px;background:var(--paper);color:var(--ink);height:86px;overflow:hidden;touch-action:none;transition:transform .12s;padding-bottom:3px}
+.card canvas{display:block;width:auto;height:56px;margin:1px auto -3px;pointer-events:none}
+.card b{display:flex;justify-content:center;gap:5px;font-size:15px;line-height:1.35}.card b span{color:#a8350f}
+.card kbd{position:absolute;top:3px;left:5px;font:600 13px/1 var(--f);color:#a99a88}
+.card .cd{position:absolute;inset:0;background:rgba(60,20,12,.62);transform-origin:bottom;transform:scaleY(0)}
+.card.poor{filter:saturate(.35) brightness(.74)}
+.card.lock::after{content:"入缸";position:absolute;top:3px;right:3px;font-size:13px;line-height:1;padding:2px 3px;border-radius:2px;background:var(--cel);color:#fff}
+.card.on{transform:translateY(-7px);box-shadow:0 0 0 3px var(--gold),0 8px 0 #2b0703}
+#kiln{position:relative;width:88px;height:86px;border-radius:6px;background:#2b0703;overflow:hidden;flex:none;font:400 24px/1 var(--b);color:#f3cdb9}
+#kiln i{position:absolute;inset:auto 0 0 0;height:0;background:linear-gradient(#ffb13d,#d8401c)}
+#kiln span{position:relative;text-shadow:0 1px 3px #2b0703}#kiln small{display:block;font:600 13px/1.5 var(--f)}
+#kiln.full{color:#fff;box-shadow:0 0 0 3px var(--gold);animation:hot 1s infinite alternate}
+@keyframes hot{to{box-shadow:0 0 0 3px var(--gold),0 0 22px #ff9d33}}
+#early{position:absolute;left:50%;top:8px;transform:translateX(-50%);min-height:44px;padding:0 16px;white-space:nowrap}
+#tip{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:min(94%,560px);padding:9px 16px;border-radius:6px;background:rgba(27,23,26,.92);color:var(--paper);font-size:15px;pointer-events:none;text-align:center}
+#toast{position:absolute;left:50%;top:60px;transform:translate(-50%,-8px);opacity:0;transition:.18s;padding:7px 16px;border-radius:6px;background:#c22f1c;color:#fff;font-weight:700;font-size:15px;pointer-events:none;width:max-content;max-width:94%;z-index:3}
+#toast.on{opacity:1;transform:translate(-50%,0)}#toast.good{background:var(--cel)}
+#banner{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;opacity:0}
+#banner b{font:400 clamp(48px,12vmin,110px)/1 var(--b);color:#c22f1c;-webkit-text-stroke:8px #fffdf4;paint-order:stroke fill}
+#banner span{justify-self:center;margin-top:10px;padding:4px 16px;border-radius:4px;background:var(--ink);font-weight:700}
+#banner.on{animation:ban 2s both}
+@keyframes ban{0%{opacity:0;transform:scale(1.4)}14%,72%{opacity:1;transform:none}100%{opacity:0}}
+#info{position:absolute;right:10px;top:10px;width:min(290px,calc(100% - 20px));padding:12px 14px;border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 2px var(--lac2),0 10px 26px rgba(40,5,2,.45);font-size:14px}
+#info.left{right:auto;left:10px}
+#info h3{font:400 26px/1.15 var(--b);color:#9e2a1c}#info ul{margin:6px 0 10px;padding-left:1.1em}#info li{margin:2px 0}#info .btn{min-height:44px;font-size:14px;padding:0 12px}
+#info footer{display:flex;gap:8px}
+
+/* 弹层 */
+.over{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(48,8,4,.78);overflow:auto;z-index:5}
+.sheet{background:var(--paper);color:var(--ink);border-radius:8px;padding:clamp(18px,4vw,32px);width:min(760px,100%);box-shadow:0 0 0 8px var(--cel),0 24px 60px rgba(20,2,0,.6);margin:auto}
+.sheet h2{font:400 clamp(32px,6vw,48px)/1.05 var(--b);color:#9e2a1c}
+.sheet .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.perks button{padding:18px 14px;border-radius:6px;background:#9e2a1c;color:var(--paper);text-align:left;min-height:140px;display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.perks button:hover{transform:translateY(-5px)}.perks b{font:400 30px/1 var(--b);color:#ffdc8c}.perks kbd{margin-top:auto;font:600 13px var(--f);color:#f3cdb9}
+.stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}.stat b{display:block;font-size:34px;line-height:1.1;font-weight:800}.stat span{font-size:14px;color:var(--mute)}
+.rules{margin:14px 0 0;padding-left:1.2em}.rules li{margin:7px 0}
+
+/* 图鉴 */
+#codex{position:fixed;inset:0;background:var(--paper);color:var(--ink);display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 340px;z-index:6}
+#codex header{grid-column:1/3;background:var(--lac);color:var(--paper);display:flex;align-items:center;gap:10px 16px;padding:10px 16px;flex-wrap:wrap}
+#codex header h2{font:400 32px/1 var(--b)}#codex header span{flex:1;font-size:14px;color:#ffe6d2}
+.tab{min-height:44px;padding:0 16px;border-radius:6px;font-weight:700}.tab[aria-pressed=true]{background:var(--paper);color:var(--lac)}
+#grid{overflow:auto;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;align-content:start}
+#grid button{border-radius:6px;padding:6px 2px 8px;font-size:13px;line-height:1.3;text-align:center;background:#ebe5d4}#grid button[aria-pressed=true]{box-shadow:0 0 0 3px #c22f1c}
+#grid canvas{width:76px;height:76px;display:block;margin:0 auto 2px}#grid .no{color:#8a7a6a}
+#detail{overflow:auto;padding:18px;background:#e3dcc8}#detail canvas{width:180px;height:180px;display:block;margin:0 auto}
+#detail h3{font:400 34px/1.1 var(--b);color:#9e2a1c}#detail p,#detail li{font-size:15px}#detail ul{padding-left:1.1em;margin:8px 0}#detail .k{color:var(--mute);font-size:14px;margin-top:4px}
+
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ #menu{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(250px,1fr) auto}
+ #menu .art{grid-row:1;box-shadow:0 8px 0 var(--cel)}#menu .side{padding:22px 18px 18px;gap:12px}#menu h1{font-size:clamp(46px,14vw,84px)}
+ #codex{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}#codex header{grid-column:1}#detail{max-height:42vh;display:grid;grid-template-columns:104px 1fr;gap:12px;padding:12px}#detail canvas{width:104px;height:104px}#detail h3{font-size:26px}
+}
+@media(max-width:600px){
+ #hud{gap:6px 8px;padding:5px 8px;flex-wrap:wrap}#wave{order:9;flex:1 0 100%}#ember{flex:1}
+ #tray{gap:5px;padding:6px 5px 8px}#cards{gap:4px}.card{height:74px}.card canvas{height:46px}.card kbd{display:none}.card b{font-size:13px;gap:3px}.card.lock::after{content:"";width:8px;height:8px;padding:0;border-radius:50%}
+ #kiln{width:54px;height:74px;font-size:20px}
+ .perks{grid-template-columns:minmax(0,1fr)}.perks button{min-height:0;padding:14px}.stat{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+ #game{grid-template:auto minmax(0,1fr)/auto minmax(0,1fr)}#hud{grid-column:1/3;padding:2px 10px}#tray{grid-row:2;grid-column:1;flex-direction:column;width:142px;padding:6px;gap:6px}
+ #cards{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:5px}.card{height:auto;min-height:0;display:flex;flex-direction:column;justify-content:center}.card canvas{height:min(46px,11vh)}.card b{font-size:13px}.card kbd{display:none}.card.on{transform:none}.card.lock::after{content:"";width:8px;height:8px;padding:0;border-radius:50%}
+ #kiln{width:100%;height:46px;font-size:20px}#kiln small{display:none}
+ #menu{grid-template-columns:minmax(320px,1fr) 1fr;grid-template-rows:none}#menu .art{grid-row:auto;min-height:0;box-shadow:-8px 0 0 var(--cel)}#menu .side{padding:12px 18px;gap:8px;justify-content:safe center;overflow:auto}#menu h1{font-size:44px}.mode{padding:7px 12px;min-height:50px}.mode.main{padding:8px 12px}.mode.main b{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}#banner.on{animation-duration:2s!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="fl" viewBox="0 0 22 26"><path d="M11 1c1 5 8 8 8 16a8 8 0 0 1-16 0c0-4 3-5 3-9 2 1 3 2 3 4 2-3 3-6 2-11z" fill="#f2662a"/><path d="M11 12c1 3 4 4 4 8a4 4 0 0 1-8 0c0-3 3-4 4-8z" fill="#ffdf7e"/></symbol></svg>
+
+<main id="menu">
+  <div class="side">
+    <h1>窑变守夜人</h1>
+    <p class="lead">画里的墨活了，正往窑口爬。把六种坯两两、三三烧到一处，用八十三种窑变器物守到天亮。</p>
+    <div class="modes" id="modes"></div>
+    <div class="links"><button class="btn alt" id="b-codex">图鉴</button><button class="btn alt" id="b-rules">玩法</button><button class="btn alt" id="b-mute1">声音：开</button></div>
+  </div>
+  <div class="art"><canvas id="hero" role="img" aria-label="水墨巨龙盘踞在宣纸上，五件彩釉瓷器精怪站在前面"></canvas></div>
+</main>
+
+<main id="game" hidden>
+  <div id="hud">
+    <div id="ember" aria-label="炭火"><svg><use href="#fl"/></svg><span class="num" id="e-n">0</span></div>
+    <div id="wave"><div><b id="w-t"></b><span id="w-s" class="num"></span></div><div id="prog"><i></i></div></div>
+    <div id="lives" aria-label="窑火"></div>
+    <button class="ic" id="b-speed" aria-label="切换速度">1×</button>
+    <button class="ic" id="b-pause" aria-label="暂停"><svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg></button>
+  </div>
+  <div id="stage">
+    <canvas id="board" aria-label="棋盘"></canvas>
+    <button id="early" class="btn" hidden></button>
+    <div id="toast" role="status"></div>
+    <div id="banner"><b></b><span></span></div>
+    <div id="info" hidden></div>
+    <div id="tip" hidden></div>
+  </div>
+  <div id="tray"><div id="cards"></div><button id="kiln" aria-label="开窑"><i></i><span>开窑<small class="num">0%</small></span></button></div>
+</main>
+
+<section id="codex" hidden><header><h2>图鉴</h2><button class="tab" id="t-w" aria-pressed="true">器物</button><button class="tab" id="t-f" aria-pressed="false">墨祟</button><span id="c-n"></span><button class="btn" id="b-cx">合上</button></header><div id="grid"></div><div id="detail"></div></section>
+<div class="over" id="over" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<script src="js/data.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/view.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
